@@ -19,13 +19,32 @@ content:
       I believe lighter, collaborative, and purpose-driven work environments make all the difference.
 
   experiences:
+    - title: "Senior Software Engineering"
+      title_en: "Senior Software Engineering"
+      company: "iFood"
+      start_date: "Jul 2026"
+      start_date_en: "Jul 2026"
+      end_date: ""
+      end_date_en: ""
+      description:
+        - "Como Senior Software Engineering, atuando em diversas frentes no iFood (iFoodPago - Plataforma de Cartões), como: Migração para AWS EKS: Referência técnica da migração de diversos serviços da plataforma de cartões para infraestrutura de nuvem gerenciada, com a menor indisponibilidade possível e redução de custos de infraestrutura em até 35%"
+        - "Otimização de FinOps: Dimensionamento dos serviços pelo uso real via métricas do Datadog, eliminando capacidade ociosa e o custo de manutenção de clusters próprios"
+        - "Automação com IA: Responsável pela construção da skill EKS Migration (automação via IA/Claude Code/Toqan Claw) que padroniza o processo, reduzindo o tempo e a taxa de erro das migrações seguintes"
+        - "Qualidade & Testes de Regressão: Responsável pela construção do projeto de testes funcionais de regressão da plataforma de cartões (K6) cobrindo os principais fluxos: autorização de cartões, gateway de crédito, integração com a Dock, ciclo de vida e processamento de pagamentos. Também adaptei uma skill de criação de testes de regressão para o contexto da plataforma, padronizando e acelerando a entrega desses testes"
+      description_en:
+        - "As Senior Software Engineering, working on several fronts at iFood (iFoodPago - Cards Platform), such as: AWS EKS Migration: Technical reference for migrating several card platform services to managed cloud infrastructure, with the lowest possible downtime and infrastructure cost reduction of up to 35%"
+        - "FinOps Optimization: Rightsizing services based on actual usage via Datadog metrics, eliminating idle capacity and the maintenance cost of self-managed clusters"
+        - "AI Automation: Responsible for building the EKS Migration skill (automation via AI/Claude Code/Toqan Claw) that standardizes the process, reducing the time and error rate of subsequent migrations"
+        - "Quality & Regression Testing: Responsible for building the card platform functional regression testing project (K6) covering the main flows: card authorization, credit gateway, Dock integration, lifecycle and payment processing. I also adapted a regression test creation skill to the platform context, standardizing and speeding up the delivery of these tests"
+      tech_stack: "Kotlin • Golang • AWS (EKS, Kubernetes, IAM) • Datadog • GitLab CI • SQS • K6"
+
     - title: "Desenvolvedor Backend Especialista"
       title_en: "Specialist Backend Developer"
       company: "Zup Innovation (Itaú)"
       start_date: "Fev 2025"
       start_date_en: "Feb 2025"
-      end_date: ""
-      end_date_en: ""
+      end_date: "Jul 2026"
+      end_date_en: "Jul 2026"
       description:
         - "Como Especialista Backend, atuando em diversas frentes, como: Otimização de FinOps: Referência técnica na evolução do KPI de FinOps para o Itaú, elevando a eficiência de 80% para 96,2% via otimizações em RDS e implementação de Glue Flex"
         - "Liderança Técnica: Gestão direta de mais de 7 desenvolvedores (pleno e sênior), aumentando a maturidade do time via mentorias e planos de carreira baseados em métricas"
@@ -79,14 +98,59 @@ content:
         - "In general, the activities were: Development of REST WebServices. Creation of Unit and Integration Tests; Code versioning using GIT via GitFlow; Activity control via Azure and Trello"
       tech_stack: "Java 12 • Hibernate ORM • Hibernate Envers • Maven • Swagger • Trello • Eclipse IDE • Intellij IDE • VS Code • git-scm • Docker • Junit • Jasper Report • Mockito"
 
+    - title: "Analista de Sistemas"
+      title_en: "Systems Analyst"
+      company: "Lojão Rio do Peixe"
+      start_date: "Fev 2015"
+      start_date_en: "Feb 2015"
+      end_date: "Jan 2018"
+      end_date_en: "Jan 2018"
+      description:
+        - "Atuando na busca de soluções computacionais para o melhor andamento da empresa, com foco principal no suporte aos sistemas já implantados e desenvolvimento de aplicações"
+        - "Em linhas gerais as atividades foram: Acompanhamento e suporte em TI aos demais colaboradores; Ajudando no processo de migração de novos sistemas; Fazendo integração entre sistemas distintos; Organizando e gerando relatórios que visem estudar o andamento da empresa; Implementando soluções que visem facilitar o dia-a-dia dos colaboradores"
+      description_en:
+        - "Working on computational solutions to improve the company's operations, with a main focus on supporting already deployed systems and developing applications"
+        - "In general, the activities were: IT support for other employees; Helping in the migration process to new systems; Integrating different systems; Organizing and generating reports to study the company's progress; Implementing solutions to make employees' day-to-day work easier"
+      tech_stack: "JavaEE • PostgreSQL • Hibernate ORM • JSP • JSF • RestEasy • Angular JS • HTML 5 • CSS 3 • JavaScript • Jenkins"
+
+    - title: "Diretor Executivo"
+      title_en: "Executive Director"
+      company: "Recursive Jr"
+      start_date: "Nov 2013"
+      start_date_en: "Nov 2013"
+      end_date: "Dez 2014"
+      end_date_en: "Dec 2014"
+      description:
+        - "Representando ativamente a Recursive Júnior nas demandas judiciais e extrajudiciais e no âmbito do Movimento Empresa Júnior (MEJ), fazendo o intercâmbio federação-empresa júnior"
+        - "Em linhas gerais as atividades foram: Executando as deliberações tomadas nas Assembleias Gerais bem como Presidindo as reuniões da Diretoria; Assinando juntamente com o Presidente do Conselho Administrativo-Fiscal, os diplomas expedidos pela Empresa, bem como as atas da diretoria e carteiras de identidade social; Por fim, atuando ainda como Scrum Master e Gerente de Projetos nos mais diversos projetos internos da empresa"
+      description_en:
+        - "Actively representing Recursive Júnior in judicial and extrajudicial demands and within the Junior Enterprise Movement (MEJ), acting as the federation-junior enterprise liaison"
+        - "In general, the activities were: Executing the deliberations taken at General Assemblies as well as Chairing Board meetings; Signing, together with the President of the Administrative-Fiscal Council, the diplomas issued by the Company, as well as board minutes and social identity cards; Finally, also acting as Scrum Master and Project Manager in the company's various internal projects"
+      tech_stack: "Slack • Trello • Jira • Jenkins • Evernote"
+
+    - title: "Analista Desenvolvedor Júnior"
+      title_en: "Junior Developer Analyst"
+      company: "Recursive Jr"
+      start_date: "Dez 2012"
+      start_date_en: "Dec 2012"
+      end_date: "Nov 2013"
+      end_date_en: "Nov 2013"
+      description:
+        - "Participação das atividades da empresa como Analista Desenvolvedor Júnior"
+        - "Em linhas gerais as atividades foram: Desenvolvimento de Web Sites institucionais; Manutenção e criação de novas funcionalidades em sistemas Monóliticos; Criação de Testes Unitários e de Integração; Versionamento de código usando GIT; Controle de atividades via Trello; Criação e edição de diagramas UML, Documentos Arquiteturais e etc"
+      description_en:
+        - "Participation in the company's activities as a Junior Developer Analyst"
+        - "In general, the activities were: Development of institutional Websites; Maintenance and creation of new features in Monolithic systems; Creation of Unit and Integration Tests; Code versioning using GIT; Activity control via Trello; Creation and editing of UML diagrams, Architectural Documents, etc"
+      tech_stack: "PHP 5 • Java 8 • Composer • phpMyAdmin • MySQL • Postgresql • Hibernate ORM • Swagger • Trello • Eclipse IDE • git-scm • Docker • Junit"
+
   education:
     - degree: "Pós-graduação em Inteligência Artificial"
       degree_en: "Postgraduate in Artificial Intelligence"
       institution: "FIAP"
-      start_date: ""
-      start_date_en: ""
-      end_date: "2026"
-      end_date_en: "2026"
+      start_date: "Ago 2025"
+      start_date_en: "Aug 2025"
+      end_date: "Mai 2026"
+      end_date_en: "May 2026"
       description:
         - "Foco em LLMs e Agentes de IA"
     - degree: "Tecnólogo em Análise e Desenvolvimento de Sistemas"
@@ -99,7 +163,16 @@ content:
       description:
         - "Formação base em computação"
 
-  certifications: []
+  certifications:
+    - name: "Formação em AI Generativa Future Minds"
+      organization: "Zup Innovation"
+      issue_date: "Jun 2025"
+    - name: "DevOps Essentials Professional Certificate (DEPCP)"
+      organization: "CertiProf"
+      issue_date: "Jul 2020"
+    - name: "Scrum Foundation Professional Certificate (SFPC)"
+      organization: "CertiProf"
+      issue_date: "Jun 2020"
 
   technologies:
     - "Java"
