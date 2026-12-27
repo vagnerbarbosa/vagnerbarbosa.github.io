@@ -237,3 +237,146 @@ func TestPrintImportResult(t *testing.T) {
 	// This is mainly to cover the code
 	PrintImportResult(result)
 }
+
+func TestApplyChanges_ModifiedExperiencePreservesCuratedFields(t *testing.T) {
+	old := models.Experience{
+		Company:       "Zup Innovation (Itaú)",
+		Title:         "Desenvolvedor Backend Especialista",
+		TitleEN:       "Specialist Backend Developer",
+		StartDate:     "Fev 2025",
+		StartDateEN:   "Feb 2025",
+		EndDate:       "Presente",
+		EndDateEN:     "Present",
+		Description:   []string{"Descrição curada em PT"},
+		DescriptionEN: []string{"Curated description in EN"},
+		TechStack:     "Java • Python • AWS",
+		Location:      "Remoto",
+	}
+	// LinkedIn version: PT only, job now ended in Out 2026.
+	linkedin := models.Experience{
+		Company:     "Zup Innovation (Itaú)",
+		Title:       "Desenvolvedor Backend Especialista",
+		StartDate:   "Fev 2025",
+		EndDate:     "Out 2026",
+		Description: []string{"Descrição vinda do LinkedIn"},
+	}
+
+	config := &models.ConfigPortfolio{
+		Content: models.Content{Experiences: []models.Experience{old}},
+	}
+	diff := NewDiff()
+	diff.Experiences.Modified = []ChangePair[models.Experience]{{Old: old, New: linkedin}}
+
+	if err := ApplyChanges(diff, config); err != nil {
+		t.Fatalf("ApplyChanges failed: %v", err)
+	}
+	if len(config.Content.Experiences) != 1 {
+		t.Fatalf("Expected 1 experience, got %d", len(config.Content.Experiences))
+	}
+	got := config.Content.Experiences[0]
+
+	if got.EndDate != "Out 2026" {
+		t.Errorf("EndDate: expected %q, got %q", "Out 2026", got.EndDate)
+	}
+	if got.EndDateEN != "Oct 2026" {
+		t.Errorf("EndDateEN: expected derived %q, got %q", "Oct 2026", got.EndDateEN)
+	}
+	if got.StartDate != "Fev 2025" || got.StartDateEN != "Feb 2025" {
+		t.Errorf("Start dates: expected Fev 2025/Feb 2025 preserved, got %q/%q", got.StartDate, got.StartDateEN)
+	}
+	if got.TitleEN != "Specialist Backend Developer" {
+		t.Errorf("TitleEN not preserved: %q", got.TitleEN)
+	}
+	if len(got.Description) != 1 || got.Description[0] != "Descrição curada em PT" {
+		t.Errorf("Curated PT description not preserved: %v", got.Description)
+	}
+	if len(got.DescriptionEN) != 1 || got.DescriptionEN[0] != "Curated description in EN" {
+		t.Errorf("DescriptionEN not preserved: %v", got.DescriptionEN)
+	}
+	if got.TechStack != "Java • Python • AWS" {
+		t.Errorf("TechStack not preserved: %q", got.TechStack)
+	}
+	if got.Location != "Remoto" {
+		t.Errorf("Location not preserved: %q", got.Location)
+	}
+}
+
+func TestApplyChanges_ModifiedEducationPreservesCuratedFields(t *testing.T) {
+	old := models.Education{
+		Institution: "FIAP",
+		Degree:      "Pós-graduação",
+		DegreeEN:    "Postgraduate Degree",
+		Field:       "Inteligência Artificial",
+		StartDate:   "Ago 2025",
+		StartDateEN: "Aug 2025",
+		EndDate:     "Presente",
+		EndDateEN:   "Present",
+		Description: []string{"Descrição curada da pós"},
+	}
+	linkedin := models.Education{
+		Institution: "FIAP",
+		Degree:      "Pós-graduação",
+		Field:       "Inteligência Artificial",
+		StartDate:   "Ago 2025",
+		EndDate:     "Mai 2026",
+		Description: []string{"Descrição vinda do LinkedIn"},
+	}
+
+	config := &models.ConfigPortfolio{
+		Content: models.Content{Education: []models.Education{old}},
+	}
+	diff := NewDiff()
+	diff.Education.Modified = []ChangePair[models.Education]{{Old: old, New: linkedin}}
+
+	if err := ApplyChanges(diff, config); err != nil {
+		t.Fatalf("ApplyChanges failed: %v", err)
+	}
+	if len(config.Content.Education) != 1 {
+		t.Fatalf("Expected 1 education entry, got %d", len(config.Content.Education))
+	}
+	got := config.Content.Education[0]
+
+	if got.EndDate != "Mai 2026" {
+		t.Errorf("EndDate: expected %q, got %q", "Mai 2026", got.EndDate)
+	}
+	if got.EndDateEN != "May 2026" {
+		t.Errorf("EndDateEN: expected derived %q, got %q", "May 2026", got.EndDateEN)
+	}
+	if got.StartDate != "Ago 2025" || got.StartDateEN != "Aug 2025" {
+		t.Errorf("Start dates: expected Ago 2025/Aug 2025 preserved, got %q/%q", got.StartDate, got.StartDateEN)
+	}
+	if got.DegreeEN != "Postgraduate Degree" {
+		t.Errorf("DegreeEN not preserved: %q", got.DegreeEN)
+	}
+	if len(got.Description) != 1 || got.Description[0] != "Descrição curada da pós" {
+		t.Errorf("Curated description not preserved: %v", got.Description)
+	}
+}
+
+func TestPTDateToEN(t *testing.T) {
+	tests := []struct {
+		in   string
+		want string
+	}{
+		{"Fev 2025", "Feb 2025"},
+		{"Abr 2024", "Apr 2024"},
+		{"Mai 2026", "May 2026"},
+		{"Ago 2025", "Aug 2025"},
+		{"Set 2023", "Sep 2023"},
+		{"Out 2026", "Oct 2026"},
+		{"Dez 2022", "Dec 2022"},
+		{"Jan 2020", "Jan 2020"},
+		{"Mar 2021", "Mar 2021"},
+		{"Jun 2019", "Jun 2019"},
+		{"Jul 2026", "Jul 2026"},
+		{"Nov 2018", "Nov 2018"},
+		{"Presente", "Present"},
+		{"2010", "2010"},
+		{"", ""},
+	}
+	for _, tt := range tests {
+		if got := ptDateToEN(tt.in); got != tt.want {
+			t.Errorf("ptDateToEN(%q): expected %q, got %q", tt.in, tt.want, got)
+		}
+	}
+}

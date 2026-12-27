@@ -4,6 +4,7 @@ package comparator
 import (
 	"fmt"
 	"sort"
+	"strings"
 
 	"github.com/vagnerbarbosa/vagnerbarbosa.github.io/cmd/import-linkedin/internal/models"
 )
@@ -40,7 +41,7 @@ func applyExperienceChanges(diff EntityDiff[models.Experience], config *models.C
 		currentMap[exp.ID()] = exp
 	}
 	for _, pair := range diff.Modified {
-		currentMap[pair.New.ID()] = pair.New
+		currentMap[pair.New.ID()] = mergeExperience(pair.Old, pair.New)
 	}
 	for _, exp := range diff.Removed {
 		delete(currentMap, exp.ID())
@@ -66,7 +67,7 @@ func applyEducationChanges(diff EntityDiff[models.Education], config *models.Con
 		currentMap[edu.ID()] = edu
 	}
 	for _, pair := range diff.Modified {
-		currentMap[pair.New.ID()] = pair.New
+		currentMap[pair.New.ID()] = mergeEducation(pair.Old, pair.New)
 	}
 	for _, edu := range diff.Removed {
 		delete(currentMap, edu.ID())
@@ -108,6 +109,92 @@ func applyCertificationChanges(diff EntityDiff[models.Certification], config *mo
 	})
 
 	return nil
+}
+
+// mergeExperience merges a modified experience from LinkedIn (new) into the
+// curated config entry (old). LinkedIn data only carries PT fields, so curated
+// EN fields, tech stack and location are preserved from old whenever new does
+// not provide them, and a curated PT description wins over the LinkedIn one.
+// Dates come from new, with the EN variant derived from the PT date.
+func mergeExperience(old, new models.Experience) models.Experience {
+	merged := new
+	if merged.TitleEN == "" {
+		merged.TitleEN = old.TitleEN
+	}
+	if len(merged.DescriptionEN) == 0 {
+		merged.DescriptionEN = old.DescriptionEN
+	}
+	if merged.TechStack == "" {
+		merged.TechStack = old.TechStack
+	}
+	if merged.Location == "" {
+		merged.Location = old.Location
+	}
+	if len(old.Description) > 0 {
+		merged.Description = old.Description
+	}
+	merged.StartDateEN = mergedDateEN(old.StartDate, old.StartDateEN, new.StartDate)
+	merged.EndDateEN = mergedDateEN(old.EndDate, old.EndDateEN, new.EndDate)
+	return merged
+}
+
+// mergeEducation merges a modified education entry from LinkedIn (new) into
+// the curated config entry (old), preserving the curated degree translation
+// and description. Dates come from new, with the EN variant derived.
+func mergeEducation(old, new models.Education) models.Education {
+	merged := new
+	if merged.DegreeEN == "" {
+		merged.DegreeEN = old.DegreeEN
+	}
+	if len(old.Description) > 0 {
+		merged.Description = old.Description
+	}
+	merged.StartDateEN = mergedDateEN(old.StartDate, old.StartDateEN, new.StartDate)
+	merged.EndDateEN = mergedDateEN(old.EndDate, old.EndDateEN, new.EndDate)
+	return merged
+}
+
+// mergedDateEN returns the EN variant of a merged date: the curated EN value
+// when the PT date did not change, otherwise the EN translation of the new
+// PT date.
+func mergedDateEN(oldPT, oldEN, newPT string) string {
+	if newPT == oldPT {
+		return oldEN
+	}
+	return ptDateToEN(newPT)
+}
+
+// ptMonthToEN maps Portuguese month abbreviations that differ from English
+// back to English. Abbreviations not listed (Jan, Mar, Jun, Jul, Nov) are
+// identical in both languages and pass through unchanged.
+var ptMonthToEN = map[string]string{
+	"Fev": "Feb",
+	"Abr": "Apr",
+	"Mai": "May",
+	"Ago": "Aug",
+	"Set": "Sep",
+	"Out": "Oct",
+	"Dez": "Dec",
+}
+
+// ptDateToEN translates a Portuguese date ("Fev 2025", "Presente") to its
+// English variant ("Feb 2025", "Present"). Year-only and empty dates are
+// returned unchanged.
+func ptDateToEN(date string) string {
+	trimmed := strings.TrimSpace(date)
+	if trimmed == "" {
+		return date
+	}
+	if strings.EqualFold(trimmed, "Presente") {
+		return "Present"
+	}
+	parts := strings.Fields(trimmed)
+	if len(parts) == 2 {
+		if enMonth, ok := ptMonthToEN[parts[0]]; ok {
+			return enMonth + " " + parts[1]
+		}
+	}
+	return date
 }
 
 // MergeConfigs merges LinkedIn data with existing config.
