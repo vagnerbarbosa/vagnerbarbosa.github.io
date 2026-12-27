@@ -26,6 +26,12 @@ type SiteConfig struct {
 	Social          Social `yaml:"social"`
 }
 
+// Privacy represents bilingual privacy text.
+type Privacy struct {
+	PT string `yaml:"pt" json:"pt"`
+	EN string `yaml:"en" json:"en"`
+}
+
 // Content represents the content part of the YAML.
 type Content struct {
 	About          About           `yaml:"about"`
@@ -33,6 +39,7 @@ type Content struct {
 	Education      []Education     `yaml:"education"`
 	Certifications []Certification `yaml:"certifications"`
 	Technologies   []string        `yaml:"technologies"`
+	Privacy        Privacy         `yaml:"privacy,omitempty"`
 }
 
 // ConfigPortfolio represents the complete portfolio configuration structure.
