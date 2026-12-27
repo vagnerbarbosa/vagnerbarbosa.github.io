@@ -17,7 +17,7 @@
         <div class="certification-item">
           <h2 class="certification-title">{{.Name}}</h2>
           <p class="certification-org">{{.Organization}} • {{.IssueDate}}</p>
-          {{if .CredentialURL}}<a href="{{.CredentialURL}}" target="_blank" class="certification-link">Ver credencial</a>{{end}}
+          {{if .CredentialURL}}<a href="{{.CredentialURL}}" target="_blank" rel="noopener noreferrer" class="certification-link">Ver credencial</a>{{end}}
         </div>
 {{end}}
       </div>
@@ -26,7 +26,7 @@
         <div class="certification-item">
           <h2 class="certification-title">{{.Name}}</h2>
           <p class="certification-org">{{.Organization}} • {{.IssueDate}}</p>
-          {{if .CredentialURL}}<a href="{{.CredentialURL}}" target="_blank" class="certification-link">View credential</a>{{end}}
+          {{if .CredentialURL}}<a href="{{.CredentialURL}}" target="_blank" rel="noopener noreferrer" class="certification-link">View credential</a>{{end}}
         </div>
 {{end}}
       </div>
